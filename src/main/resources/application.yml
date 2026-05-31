@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/voiceai}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+      hibernate.format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+jwt:
+  secret: ${JWT_SECRET:minha-chave-secreta-super-segura-para-desenvolvimento-local}
+  expiration: 86400000  # 24h em ms
+
+openai:
+  api-key: ${OPENAI_API_KEY:sua-chave-aqui}
+  whisper-url: https://api.openai.com/v1/audio/transcriptions
+
+gemini:
+  api-key: ${GEMINI_API_KEY:sua-chave-aqui}
+  url: https://generativelanguage.googleapis.com/v1beta
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.voiceai: DEBUG
+    org.springframework.security: INFO
