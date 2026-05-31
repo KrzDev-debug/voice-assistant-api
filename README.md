@@ -93,7 +93,7 @@ GEMINI_API_KEY=AIza...
 
 ```bash
 # Clonar o repositório
-git clone https://github.com/seu-usuario/voice-assistant-api.git
+git clone https://github.com/KrzDev-debug/voice-assistant-api.git
 cd voice-assistant-api
 
 # Criar banco de dados
